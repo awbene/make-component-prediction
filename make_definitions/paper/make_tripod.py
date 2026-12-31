@@ -148,8 +148,8 @@ S = {
           "validation; Table 1; differences in setting, AKI definition, predictors and laboratory coding)",
     "17": f"{P('Both databases are de-identified and were accessed under credentialed data use agreements')} "
           "(Methods; Declarations: Ethics approval)",
-    "18a": "Declarations: Funding [to be completed by the authors]",
-    "18b": "Declarations: Competing interests [to be completed by the authors]",
+    "18a": "Declarations: Funding (no specific funding)" if JCE else "Declarations: Funding [to be completed by the authors]",
+    "18b": "Declarations: Competing interests (none declared)" if JCE else "Declarations: Competing interests [to be completed by the authors]",
     "18c": f"{P('The analysis protocol was written in stages')} (Methods; full dated protocol in the supplement)",
     "18d": f"{P('The study was not registered')}",
     "18e": f"{P('MIMIC-IV and INSPIRE are available to credentialed users on PhysioNet')} (Declarations: Data availability)",

@@ -23,7 +23,7 @@ const REFS = {
   martin: "33107066", rileyss: "34031906",
 };
 for (const k of Object.keys(REFS)) { if (!PM[REFS[k]]) throw new Error("reference not fetched: " + k); REFS[k] = PM[REFS[k]]; }
-REFS.reprodicu = "CUB-CORR. reprodICU: harmonisation of international intensive care databases. GitHub. Accessed December 2026. https://github.com/CUB-CORR/reprodICU [Software; not indexed in PubMed]";
+REFS.reprodicu = "CUB-CORR. reprodICU: harmonisation of international intensive care databases. GitHub. Accessed December 2026. https://github.com/CUB-CORR/reprodICU";
 REFS.lydersen = "Lydersen S, Fagerland MW, Laake P. Recommended tests for association in 2×2 tables. Stat Med. 2009;28(7):1159-75. PMID: 19170020.";
 const order = [];
 function cite(keys) {
@@ -277,7 +277,7 @@ ch.push(H1("Declarations"));
 ch.push(P("**Funding:** [to be completed]", { align: AlignmentType.LEFT }));
 ch.push(P("**Competing interests:** [to be completed]", { align: AlignmentType.LEFT }));
 ch.push(P("**Ethics approval:** MIMIC-IV and INSPIRE were approved by the institutional review boards of the contributing institutions, which waived informed consent for the de-identified data. The authors completed credentialed access and signed the data use agreements. [Local statement to be completed]", { align: AlignmentType.LEFT }));
-ch.push(P("**Data availability:** MIMIC-IV and INSPIRE are available to credentialed users on PhysioNet. The complete analysis code, including cohort construction, and the dated protocol are provided in the supplement and at https://github.com/awbene/make-component-prediction. Fitted models cannot be shared under the data use agreements.", { align: AlignmentType.LEFT }));
+ch.push(P("**Data availability:** MIMIC-IV and INSPIRE are available to credentialed users on PhysioNet. The complete analysis code, including cohort construction, and the dated protocol are provided in the supplement and at https://github.com/awbene/make-component-prediction (archived on Zenodo, doi:10.5281/zenodo.25836191). Fitted models cannot be shared under the data use agreements.", { align: AlignmentType.LEFT }));
 ch.push(P("**Patient and public involvement:** None.", { align: AlignmentType.LEFT }));
 ch.push(P("**Use of AI tools:** [to be completed by the authors]", { align: AlignmentType.LEFT }));
 ch.push(P("**Author contributions:** [to be completed]", { align: AlignmentType.LEFT }));

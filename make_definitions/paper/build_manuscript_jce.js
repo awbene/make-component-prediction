@@ -23,7 +23,7 @@ const REFS = {
   martin: "33107066", rileyss: "34031906",
 };
 for (const k of Object.keys(REFS)) { if (!PM[REFS[k]]) throw new Error("reference not fetched: " + k); REFS[k] = PM[REFS[k]]; }
-REFS.reprodicu = "CUB-CORR. reprodICU: harmonisation of international intensive care databases. GitHub. Accessed December 2026. https://github.com/CUB-CORR/reprodICU [Software; not indexed in PubMed]";
+REFS.reprodicu = "CUB-CORR. reprodICU: harmonisation of international intensive care databases. GitHub. Accessed December 2026. https://github.com/CUB-CORR/reprodICU";
 REFS.lydersen = "Lydersen S, Fagerland MW, Laake P. Recommended tests for association in 2×2 tables. Stat Med. 2009;28(7):1159-75. PMID: 19170020.";
 const order = [];
 function cite(keys) {
@@ -274,14 +274,15 @@ ch.push(P("**CRediT authorship contribution statement:** **Benedikt Marahrens:**
 ch.push(P("**Declaration of competing interest:** The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.", { align: AlignmentType.LEFT }));
 ch.push(P("**Funding:** This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.", { align: AlignmentType.LEFT }));
 ch.push(P("**Ethics statement:** MIMIC-IV and INSPIRE were approved by the institutional review boards of the contributing institutions, which waived informed consent for the de-identified data. The authors completed credentialed access and signed the data use agreements. The study was conducted in accordance with the Declaration of Helsinki. Because only these de-identified, publicly available databases were analysed and no data were collected from patients, no additional approval by a local ethics committee was required. Sex was used as recorded in the health records (female or male); gender identity was not recorded.", { align: AlignmentType.LEFT }));
-ch.push(P("**Data availability:** MIMIC-IV and INSPIRE are available to credentialed users on PhysioNet. The complete analysis code, including cohort construction, and the dated protocol are provided in the supplement and at https://github.com/awbene/make-component-prediction. Fitted models cannot be shared under the data use agreements.", { align: AlignmentType.LEFT }));
+ch.push(P("**Data availability:** MIMIC-IV and INSPIRE are available to credentialed users on PhysioNet. The complete analysis code, including cohort construction, and the dated protocol are provided in the supplement and at https://github.com/awbene/make-component-prediction (archived on Zenodo, doi:10.5281/zenodo.25836191). Fitted models cannot be shared under the data use agreements.", { align: AlignmentType.LEFT }));
 ch.push(P("**Patient and public involvement:** None.", { align: AlignmentType.LEFT }));
 ch.push(P("**Declaration of generative AI and AI-assisted technologies in the writing process:** During the preparation of this work the authors used Claude (Anthropic), through the Claude Code agent, to write and run analysis code under the authors' instructions, to search and format references, to draft and edit the manuscript text, and to generate an automated critical review of an earlier draft. All data remained on local computers; only aggregate results were processed by the tool. After using this tool, the authors checked the code, the results and every reference, reviewed and edited the content as needed, and take full responsibility for the content of the published article.", { align: AlignmentType.LEFT }));
 
 // ---- references ----
 ch.push(new Paragraph({ children: [new PageBreak()] }));
 ch.push(H1("References"));
-for (const k of order) ch.push(new Paragraph({ numbering: { reference: "refs", level: 0 }, children: runs(REFS[k], { size: 20 }), spacing: { after: 80 } }));
+// JCE (Elsevier) reference style has no PMIDs; they stay in refs/pubmed_refs.json for checking
+for (const k of order) ch.push(new Paragraph({ numbering: { reference: "refs", level: 0 }, children: runs(REFS[k].replace(/\s*PMID: \d+\.?/g, ""), { size: 20 }), spacing: { after: 80 } }));
 
 // ---- tables ----
 ch.push(new Paragraph({ children: [new PageBreak()] }));

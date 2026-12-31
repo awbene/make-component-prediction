@@ -54,4 +54,4 @@ The cohort construction in `t0_mi_aki_recovery/` is shared with companion analys
 
 ## Licence and citation
 The code is released under the MIT License (see `LICENSE`). This licence covers the code in this repository only, not
-the data: MIMIC-IV and INSPIRE remain under their PhysioNet data use agreements. Archived on Zenodo: DOI [to be added].
+the data: MIMIC-IV and INSPIRE remain under their PhysioNet data use agreements. Archived on Zenodo: [doi:10.5281/zenodo.25836191](https://doi.org/10.5281/zenodo.25836191).
