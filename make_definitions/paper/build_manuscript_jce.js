@@ -162,9 +162,9 @@ function image(file, widthIn = 6.5) {
 // ------------------------------------------------------------------ content ---------------------------------------
 const ch = [];
 ch.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 240 }, children: [new TextRun({ text: TITLE, bold: true, size: 32, font: FONT })] }));
-ch.push(P("Benedikt Marahrens^1^, Oliver Ritter^1^, Daniel Patschan^1^, Stefan Erfurt^1^", { align: AlignmentType.LEFT }));
-ch.push(P("^1^University Clinics Brandenburg, Internal Medicine 1, Brandenburg, Germany", { align: AlignmentType.LEFT }));
-ch.push(P("**Corresponding author:** Dr. med. Benedikt Marahrens, M. Sc., University Clinics Brandenburg, Internal Medicine 1, Hochstr. 29, 14770 Brandenburg, Germany. Telephone: 0049 3381 41 1521; Fax: 0049 3381 41 1509; E-mail: b.marahrens@uk-brandenburg.de", { align: AlignmentType.LEFT }));
+ch.push(P("Benedikt Marahrens^1,2^, Oliver Ritter^1,2^, Daniel Patschan^1,2^", { align: AlignmentType.LEFT }));
+ch.push(P("^1^University Hospital Brandenburg an der Havel, Internal Medicine 1, Brandenburg an der Havel, Germany; ^2^Brandenburg Medical School Theodor Fontane, Brandenburg, Germany", { align: AlignmentType.LEFT }));
+ch.push(P("**Corresponding author:** Dr. med. Benedikt Marahrens, M. Sc., University Hospital Brandenburg an der Havel, Internal Medicine 1, Hochstr. 29, 14770 Brandenburg, Germany. Telephone: 0049 3381 41 1521; Fax: 0049 3381 41 1509; E-mail: b.marahrens@uk-brandenburg.de", { align: AlignmentType.LEFT }));
 
 // ---- revision helpers ----
 const TR = (l, u, noD6 = false) => (noD6 ? N.transfer_noD6 : N.transfer)[`${l}|${u}`];
@@ -270,7 +270,7 @@ counting = false;
 
 // ---- declarations (Elsevier) ----
 ch.push(H1("Declarations"));
-ch.push(P("**CRediT authorship contribution statement:** **Benedikt Marahrens:** Conceptualization, Methodology, Software, Formal analysis, Data curation, Visualization, Project administration, Writing – original draft, Writing – review & editing. **Oliver Ritter:** Resources, Supervision, Writing – review & editing. **Daniel Patschan:** Methodology, Validation, Writing – review & editing. **Stefan Erfurt:** Conceptualization, Supervision, Validation, Writing – review & editing.", { align: AlignmentType.LEFT }));
+ch.push(P("**CRediT authorship contribution statement:** **Benedikt Marahrens:** Conceptualization, Methodology, Software, Formal analysis, Data curation, Visualization, Project administration, Writing – original draft, Writing – review & editing. **Oliver Ritter:** Resources, Supervision, Writing – review & editing. **Daniel Patschan:** Methodology, Validation, Writing – review & editing.", { align: AlignmentType.LEFT }));
 ch.push(P("**Declaration of competing interest:** The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.", { align: AlignmentType.LEFT }));
 ch.push(P("**Funding:** This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.", { align: AlignmentType.LEFT }));
 ch.push(P("**Ethics statement:** MIMIC-IV and INSPIRE were approved by the institutional review boards of the contributing institutions, which waived informed consent for the de-identified data. The authors completed credentialed access and signed the data use agreements. The study was conducted in accordance with the Declaration of Helsinki. Because only these de-identified, publicly available databases were analysed and no data were collected from patients, no additional approval by a local ethics committee was required. Sex was used as recorded in the health records (female or male); gender identity was not recorded.", { align: AlignmentType.LEFT }));
