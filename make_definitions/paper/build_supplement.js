@@ -59,7 +59,7 @@ function code(file) {
 
 const today = new Date().toISOString().slice(0, 10);
 const ch = [];
-ch.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 160 }, children: [new TextRun({ text: "Supplementary File: Statistical Analysis Code", bold: true, size: 32, font: FONT })] }));
+ch.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 160 }, children: [new TextRun({ text: "Supplementary Material", bold: true, size: 32, font: FONT })] }));
 ch.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 360 }, children: [new TextRun({ text: `${TITLE} — ${today}`, italics: true, size: 22, font: FONT })] }));
 ch.push(H1("Contents"));
 for (const t of ["Supplementary Methods", "Supplementary Table S1. Patient flow", "Supplementary Table S2. Named definitions, logistic regression",
@@ -73,7 +73,7 @@ for (const t of ["Supplementary Methods", "Supplementary Table S1. Patient flow"
   "Supplementary Figure S1. Histograms of continuous variables",
   "Supplementary Figure S2. Logistic regression coefficients by definition", "Supplementary Figure S3. Death-only recalibration",
   "Supplementary Figure S4. Smoothed calibration curves, MIMIC-IV test years", "Study protocol (PROTOCOL.md, dated sections 1–15)",
-  "Analysis code (sections 0–18)"]) ch.push(P("• " + t));
+  "Code availability (public repository; scripts behind each result)"]) ch.push(P("• " + t));
 
 // ---- supplementary methods ----
 ch.push(new Paragraph({ children: [new PageBreak()] }));
@@ -259,12 +259,11 @@ const SECTIONS = [
   ["17. Table 1 and histograms", "paper/table1.py", "Table 1 and Supplementary Figure S1."],
   ["18. Numbers for the manuscript", "paper/collect_numbers.py", "Collects all reported numbers from the result files."],
 ];
-for (const [title, file, desc] of SECTIONS) {
-  ch.push(new Paragraph({ children: [new PageBreak()] }));
-  ch.push(H1(`Code ${title}`));
-  ch.push(P(`File: ${file}. ${desc}`, { italics: true }));
-  ch.push(...code(file));
-}
+// The code itself is in the public repository; the supplement lists which script produces which result.
+ch.push(new Paragraph({ children: [new PageBreak()] }));
+ch.push(H1("Code availability"));
+ch.push(P("The complete analysis code is available at https://github.com/awbene/make-component-prediction (archived on Zenodo, doi:10.5281/zenodo.25836191). The scripts, in run order, and the results they produce:"));
+for (const [title, file, desc] of SECTIONS) ch.push(P(`${title}: ${file.replace("../t0_mi_aki_recovery/", "t0_mi_aki_recovery/")}. ${desc}`));
 
 const doc = new Document({
   creator: "MAKE definitions project", title: "Supplement",

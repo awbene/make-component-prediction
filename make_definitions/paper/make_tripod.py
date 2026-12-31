@@ -110,7 +110,7 @@ S = {
     "6c": f"{P('vasopressor and inotrope hours, furosemide dose')} (treatments before the landmark as predictors; KRT "
           "before the landmark was an exclusion criterion and KRT after the landmark part of the outcome)",
     "7": f"{P('accessed through the reprodICU harmonisation software', 'INSPIRE codes laboratory values')} "
-         "(harmonisation; value coding in INSPIRE and its quantification); Supplementary Code 0a, 2, 7 (identical "
+         "(harmonisation; value coding in INSPIRE and its quantification); public code repository, scripts 0a, 2, 7 (identical "
          "processing for all patients). Quality checks by sociodemographic group were not done.",
     "8a": f"{P('Every MAKE definition was death, KRT or kidney dysfunction after the landmark')} (Methods: MAKE definition "
           "multiverse; 216 definitions, windows to 90 days, rationale from the literature; Supplementary Methods: "
@@ -131,7 +131,7 @@ S = {
     "12a": f"{P('was trained on admissions from 2008–2016 and tested on 2017–2022', 'Models were fitted on all harmonised MIMIC-IV years and applied unchanged to INSPIRE')} "
            "(temporal split; external validation; random 50/50 splits for exploratory recalibration)",
     "12b": f"{P('logistic regression with log-transformed skewed predictors')} (log transforms and standardisation for "
-           "logistic regression; none for gradient boosting; Supplementary Code 4–5)",
+           "logistic regression; none for gradient boosting; public code, scripts 4–5)",
     "12c": f"{P('Hyperparameters were fixed in advance and identical for all models', 'The **component model** factorised MAKE'.replace('**', ''))} "
            "(model types, no hyperparameter tuning, component structure with 21 binary and 12 distribution submodels, "
            "temporal validation)",
@@ -141,7 +141,7 @@ S = {
            "(AUROC, Brier score, calibration intercept and slope, smoothed calibration curves; prespecified criteria "
            "and their rationale)",
     "12f": f"{P('we explored local updating in 200 random 50/50 splits of INSPIRE')} (Methods: Recalibration, post hoc)",
-    "12g": "Predictions were computed in Python with the code given in the supplement (Supplementary Code 5 and 8).",
+    "12g": "Predictions were computed in Python with the publicly available code (scripts 5 and 8; Supplementary Material: Code availability).",
     "13": "No class imbalance methods were used.",
     "14": f"No specific fairness methods were used; performance by sex and ethnicity is reported "
           f"({P('Results were similar by KDIGO stage, sex and ethnicity')}).",
@@ -156,8 +156,8 @@ S = {
     "18c": f"{P('The analysis protocol was written in stages')} (Methods; full dated protocol in the supplement)",
     "18d": f"{P('The study was not registered')}",
     "18e": f"{P('MIMIC-IV and INSPIRE are available to credentialed users on PhysioNet')} (Declarations: Data availability)",
-    "18f": f"{P('The complete analysis code, including cohort construction')} (Declarations: Data availability; "
-           "supplement)",
+    "18f": f"{P('complete analysis code, including cohort construction')} (Declarations: Data availability; "
+           "GitHub repository archived on Zenodo)",
     "19": f"{P('Patient and public involvement:')} (Declarations: none)",
     "20a": f"{P('first ICU stays with AKI in MIMIC-IV')} (Results: Cohorts; Supplementary Table S1; event numbers in "
            "Table 1 and Supplementary Table S7)",
@@ -167,7 +167,7 @@ S = {
     "21": "Table 2 and Supplementary Tables S1, S7 and S9 (participants and events per analysis); no hyperparameter "
           "tuning",
     "22": "The fitted models cannot be shared under the data use agreements (Declarations: Data availability); the "
-          "complete code to refit them is in the supplement.",
+          "complete code to refit them is publicly available.",
     "23a": f"{P('Dedicated gradient-boosting models reached test AUROCs')} (Results; Tables 2–3; Figures 2–5; "
            "Supplementary Tables S7 [95% CIs] and S8 [subgroups]; Supplementary Figure S4)",
     "23b": f"{P('Within MIMIC-IV, the same models also overpredicted MAKE in the cardiovascular ICU')} (ICU types and "
