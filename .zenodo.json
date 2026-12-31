@@ -1,0 +1,32 @@
+{
+  "upload_type": "software",
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "acute kidney injury",
+    "major adverse kidney events",
+    "composite endpoint",
+    "outcome definition",
+    "clinical prediction model",
+    "external validation",
+    "recalibration",
+    "MIMIC-IV",
+    "INSPIRE"
+  ],
+  "title": "Component-based prediction of major adverse kidney events across definitions after acute kidney injury: analysis code",
+  "description": "Analysis code for the manuscript \"One Prediction Model for Many Definitions of a Composite Endpoint: Component-Based Prediction of Major Adverse Kidney Events after Acute Kidney Injury\". A multiverse of 216 definitions of major adverse kidney events (MAKE), dedicated and component-based prediction models, temporal validation in MIMIC-IV and external validation in INSPIRE. No patient data are included; MIMIC-IV and INSPIRE are available from PhysioNet under their data use agreements.",
+  "creators": [
+    {
+      "name": "Marahrens, Benedikt",
+      "affiliation": "University Hospital Brandenburg an der Havel, Internal Medicine 1, Brandenburg an der Havel, Germany; Brandenburg Medical School Theodor Fontane, Brandenburg, Germany"
+    },
+    {
+      "name": "Ritter, Oliver",
+      "affiliation": "University Hospital Brandenburg an der Havel, Internal Medicine 1, Brandenburg an der Havel, Germany; Brandenburg Medical School Theodor Fontane, Brandenburg, Germany"
+    },
+    {
+      "name": "Patschan, Daniel",
+      "affiliation": "University Hospital Brandenburg an der Havel, Internal Medicine 1, Brandenburg an der Havel, Germany; Brandenburg Medical School Theodor Fontane, Brandenburg, Germany"
+    }
+  ]
+}
