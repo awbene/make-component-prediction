@@ -1,0 +1,85 @@
+diff --git a/src/reprodICU/helpers/B_process/B_process_eicu.py b/src/reprodICU/helpers/B_process/B_process_eicu.py
+index eb27cf3..fc85d56 100644
+--- a/src/reprodICU/helpers/B_process/B_process_eicu.py
++++ b/src/reprodICU/helpers/B_process/B_process_eicu.py
+@@ -46,6 +46,17 @@ class EICUProcessor(EICUExtractor):
+ 
+     # region time series
+     # Processes and combines the time series data of the eICU dataset.
++    def _chunked_sink(self, lf: pl.LazyFrame, path: str, n_chunks: int = 8) -> None:
++        """LOCAL PATCH: sink a large (full-join) LazyFrame in chunks of ICU stays to bound memory."""
++        parts = []
++        for k in range(n_chunks):
++            part = f"{path}.part{k}"
++            lf.filter(pl.col(self.icu_stay_id_col) % n_chunks == k).sink_parquet(part)
++            parts.append(part)
++        pl.scan_parquet(parts).sink_parquet(path)
++        for part in parts:
++            os.remove(part)
++
+     def process_timeseries(self) -> pl.LazyFrame:
+         """
+         Process and combine time series data from multiple eICU sources.
+@@ -95,7 +106,7 @@ class EICUProcessor(EICUExtractor):
+ 
+             # Join the time series data on the patient unit stay ID.
+             print("eICU    - Joining wide time series data...")
+-            (
++            wide = (
+                 ts_periodics.join(
+                     ts_nurse,
+                     on=self.index_cols,
+@@ -122,8 +133,8 @@ class EICUProcessor(EICUExtractor):
+                     for col in common_npr
+                 )
+                 .drop(col + "_resp" for col in common_npr)
+-                .sink_parquet(timeseries_path_unsorted)
+             )
++            self._chunked_sink(wide, timeseries_path_unsorted)
+ 
+         # Check sortedness of index columns
+         # 1. Check if the ID column is sorted
+@@ -484,7 +495,7 @@ class EICUProcessor(EICUExtractor):
+         print("eICU    - Processing (a)periodic data...")
+ 
+         # Extract and combine periodic and aperiodic data
+-        self.extract_and_combine_periodics().sink_parquet(ts_period_path_unsorted) # fmt: skip
++        self._chunked_sink(self.extract_and_combine_periodics(), ts_period_path_unsorted)
+ 
+         # Batch process: sort
+         batch_process_timeseries(
+diff --git a/src/reprodICU/helpers/C_harmonize/C_harmonize_timeseries.py b/src/reprodICU/helpers/C_harmonize/C_harmonize_timeseries.py
+index fcb503f..496f6c4 100644
+--- a/src/reprodICU/helpers/C_harmonize/C_harmonize_timeseries.py
++++ b/src/reprodICU/helpers/C_harmonize/C_harmonize_timeseries.py
+@@ -479,6 +479,15 @@ class TimeseriesHarmonizer(GlobalVars):
+             "Continuous renal replacement therapy mode Renal replacement therapy circuit"
+         ]
+ 
++        if not timeseries_extra:  # LOCAL PATCH: eICU has no extracorporeal source
++            timeseries_extra = [
++                pl.LazyFrame(
++                    schema={
++                        self.global_icu_stay_id_col: pl.String,
++                        self.timeseries_time_col: pl.Float64,
++                    }
++                )
++            ]
+         extracorporeal = (
+             pl.concat(timeseries_extra, how="diagonal_relaxed")
+             # Add missing columns as null columns
+@@ -617,11 +626,14 @@ class TimeseriesHarmonizer(GlobalVars):
+     def _percent_to_fraction(
+         self, data: pl.LazyFrame, cols: list[str]
+     ) -> pl.LazyFrame:
++        # local patch (polars >= 2): columns absent from a dataset are all-null (dtype Null) -> skip them
++        schema = data.collect_schema()
+         return data.with_columns(
+             pl.col(col).struct.with_fields(
+                 pl.field("value").truediv(100).alias("value")
+             )
+             for col in cols
++            if isinstance(schema.get(col), pl.Struct)
+         )
+ 
+     # Sort columns based on the expected order (index columns first, then sorted by name)

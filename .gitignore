@@ -1,0 +1,20 @@
+# never commit data, derived data, results, manuscripts, fitted models or numbers (PhysioNet data use agreements)
+data/
+results/
+figures/
+logs/
+*.pkl
+*.joblib
+*.parquet
+*.npz
+*.npy
+*.csv
+*.xlsx
+*.docx
+*.pdf
+*.png
+*.tif
+make_definitions/paper/node_modules/
+make_definitions/paper/checklists/
+make_definitions/paper/numbers.json
+__pycache__/
