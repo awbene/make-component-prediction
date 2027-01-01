@@ -54,7 +54,6 @@ def fig1():
         i = mv.index[mv.combo == ci][0]
         a1.annotate(n, (i, 100 * mv.rate[i]), xytext=(0, 9), textcoords="offset points", ha="center", fontsize=12)
     a1.set_ylabel("MAKE rate (%)")
-    a1.set_title(f"MAKE event rate across 216 definitions (n={int(mv.n.max()):,} patients)")
     a1.legend(frameon=False, loc="upper left")
     ylab, y = [], 0
     for k in "WKTAMB":
