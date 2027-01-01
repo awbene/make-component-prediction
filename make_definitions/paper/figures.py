@@ -93,20 +93,54 @@ def scatter_pair(axA, axB, s, title_sfx, shade_note=True, legend_size=11):
     axB.set_title(f"B  Calibration-in-the-large{title_sfx}\n(0 = correct average risk; shaded: ±0.2)")
 
 
+def fig2():
+    # Transfer heatmaps from results/cross_eval.csv (written by 03_models.py); one shared colour scale
+    ce = pd.read_csv(ROOT / "results" / "cross_eval.csv")
+    T = sorted(t for t in ce.target.unique() if t.startswith("D")) + sorted(t for t in ce.target.unique() if t.startswith("C"))
+    short = {t: t.split()[0] for t in T}
+    vmin, vmax = ce.auroc.min(), ce.auroc.max()
+    with plt.rc_context({"font.size": 14}):
+        fig, axes = plt.subplots(1, 2, figsize=(12, 6.4))
+        for ax, l in zip(axes, ("LR", "GBM")):
+            M = ce[ce.learner == l].pivot(index="model", columns="target", values="auroc").loc[T, T]
+            M = M.rename(index=short, columns=short)
+            sns.heatmap(M, annot=True, fmt=".2f", cmap="viridis", vmin=vmin, vmax=vmax, cbar=False, square=True,
+                        ax=ax, annot_kws={"fontsize": 12})
+            ax.set_xlabel("Evaluated on definition")
+            ax.set_ylabel("Model developed for definition" if l == "LR" else "")
+            ax.set_title(f"{'A' if l == 'LR' else 'B'}  {LEARN[l]}", loc="left")
+            ax.tick_params(axis="y", rotation=0)
+        cb = fig.colorbar(axes[1].collections[0], ax=axes, fraction=0.025, pad=0.02)
+        cb.set_label("AUROC (test years)")
+        plt.savefig(FIG / "cross_eval.png", dpi=300, bbox_inches="tight")
+        plt.close()
+
+
 def fig3():
     s = pd.read_csv(ROOT / "results" / "comp_multiverse.csv")
-    fig, (a, b) = plt.subplots(1, 2, figsize=(16, 6.8))
-    scatter_pair(a, b, s, ", MIMIC-IV test years")
-    for j, l in enumerate(("LR", "GBM")):
-        x = s[(s.learner == l) & (s.kind == "assembled")].set_index("combo")
-        y = s[(s.learner == l) & (s.kind == "dedicated")].set_index("combo").loc[x.index]
-        fail = ((x.auroc - y.auroc) < -0.02) | (x.cal_intercept.abs() > 0.2)
-        b.text(0.02, 0.97 - 0.06 * j, f"{LEARN[l]}: {int((~fail).sum())}/216 meet both criteria",
-               transform=b.transAxes, color=PAL[j], fontsize=11, va="top")
-    sns.despine()
-    plt.tight_layout()
-    plt.savefig(FIG / "components.png", dpi=300, bbox_inches="tight")
-    plt.close()
+    with plt.rc_context({"font.size": 14}):
+        fig, (a, b) = plt.subplots(1, 2, figsize=(12, 6))
+        scatter_pair(a, b, s, "")
+        b.set_title("B  Calibration-in-the-large")
+        a.set_xlabel("AUROC, separate models")
+        b.set_xlabel("Intercept, separate models")
+        b.set_ylabel("Intercept, component model")
+        h, lab = a.get_legend_handles_labels()
+        lab[0], lab[1] = f"{LEARN['LR']} (n=216)", f"{LEARN['GBM']} (n=216)"
+        a.legend(h, lab, frameon=False, fontsize=11, loc="lower right")
+        a.xaxis.set_major_locator(matplotlib.ticker.MultipleLocator(0.05))
+        a.yaxis.set_major_locator(matplotlib.ticker.MultipleLocator(0.05))
+        for j, l in enumerate(("LR", "GBM")):
+            x = s[(s.learner == l) & (s.kind == "assembled")].set_index("combo")
+            y = s[(s.learner == l) & (s.kind == "dedicated")].set_index("combo").loc[x.index]
+            fail = ((x.auroc - y.auroc) < -0.02) | (x.cal_intercept.abs() > 0.2)
+            b.text(0.97, 0.04 + 0.07 * j, f"{int((~fail).sum())}/216 meet both criteria",
+                   transform=b.transAxes, color=PAL[j], fontsize=12, ha="right", va="bottom",
+                   bbox=dict(facecolor="white", edgecolor="none", pad=1.5))
+        sns.despine(fig=fig)
+        plt.tight_layout()
+        plt.savefig(FIG / "components.png", dpi=300, bbox_inches="tight")
+        plt.close()
 
 
 def smooth_cal(y, p, grid):
@@ -219,7 +253,7 @@ def fig5():
 
 
 if __name__ == "__main__":
-    which = sys.argv[1:] or ["1", "3", "4", "5", "cal"]
+    which = sys.argv[1:] or ["1", "2", "3", "4", "5", "cal"]
     for w in which:
-        {"1": fig1, "3": fig3, "4": fig4, "5": fig5, "cal": fig_cal_internal}[w]()
+        {"1": fig1, "2": fig2, "3": fig3, "4": fig4, "5": fig5, "cal": fig_cal_internal}[w]()
         print("figure", w, "done", flush=True)
