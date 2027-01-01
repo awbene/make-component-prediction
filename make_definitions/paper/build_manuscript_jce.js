@@ -130,7 +130,8 @@ function P(text, opts = {}) {
 }
 // JCE: numbered sections (1., 1.1) from Introduction to Discussion; the abstract and the back matter are not numbered
 const SEC = { on: false, h1: 0, h2: 0 };
-const H1 = (t) => { let x = t; if (SEC.on) { SEC.h1++; SEC.h2 = 0; x = `${SEC.h1}. ${t}`; } return new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun({ text: x, font: FONT })], spacing: { before: 360, after: 160 } }); };
+// newPage: start on a new page via pageBreakBefore (a separate page-break paragraph can spill onto an otherwise empty page)
+const H1 = (t, newPage = false) => { let x = t; if (SEC.on) { SEC.h1++; SEC.h2 = 0; x = `${SEC.h1}. ${t}`; } return new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun({ text: x, font: FONT })], spacing: { before: 360, after: 160 }, pageBreakBefore: newPage }); };
 const H2 = (t) => { let x = t; if (SEC.on) { SEC.h2++; x = `${SEC.h1}.${SEC.h2} ${t}`; } return new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun({ text: x, font: FONT })], spacing: { before: 240, after: 120 } }); };
 function abs(head, text) {
   WORDS.abstract += wc(head) + wc(text);
@@ -206,8 +207,7 @@ const d1CI = get(N.comprecal_named, { learner: "GBM", definition: DEFS[0], kind:
 // ---- abstract ----
 ch.push(BL());  // user spacing: before running title
 ch.push(P(`**Running title:** One prediction model for many composite endpoint definitions`, { align: AlignmentType.LEFT }));
-ch.push(new Paragraph({ children: [new PageBreak()] }));  // title page stands alone
-ch.push(H1("Abstract"));
+ch.push(H1("Abstract", true));
 ch.push(abs("Background", "Composite endpoints such as major adverse kidney events (MAKE: death, new kidney replacement therapy [KRT] or persistent kidney dysfunction) are defined in many ways. We examined whether prediction models depend on the definition of the composite, and whether models of its components can predict any definition."));
 ch.push(abs("Methods", `Retrospective cohort study of ${n0(nPrim)} adults with acute kidney injury in the intensive care unit (MIMIC-IV, USA), with external validation in ${n0(nIns)} surgical intensive care patients (INSPIRE, Korea). We built ${N.mv.n} MAKE definitions from six design choices and predicted each 24 hours after kidney injury onset. Dedicated models for each definition (logistic regression, gradient boosting; trained 2008–2016, tested 2017–2022) were compared with a component model (33 submodels for death, KRT, follow-up creatinine measurement and the distribution of creatinine change), a pooled model and a recalibrated single-definition model. The prespecified criterion was a loss in the area under the receiver operating characteristic curve (AUROC) of at most 0.02 and a calibration intercept within ±0.2.`));
 ch.push(abs("Results", `With missing creatinine counted as no event, MAKE rates ranged from ${pct(mvNE.min)} to ${pct(mvNE.max)}, and ${pct(N.flip.status_depends_on_definition)} of patients changed status across definitions. Dedicated gradient-boosting models lost a median ${f(-TR("GBM", "none").median)} AUROC on other named definitions; recalibration corrected calibration but not discrimination (${TR("GBM", "intercept").auc_ok} of ${TR("GBM", "intercept").n} pairs within 0.02). The gradient-boosting component model met the criterion for all ${cnPassG} named definitions and, in an extension, for ${cmG.npass} of ${N.mv.n}; a pooled model with definition indicators met it for ${SIM("GBM", "pooled").npass}, a recalibrated single-definition model for ${SIM("GBM", "D1 recalibrated").npass}, and the logistic component model for ${cnPassL} of 7 named definitions. In INSPIRE, discrimination remained similar to that of dedicated models (AUROC difference ${f(range(exG, "d_auroc")[0])} to ${sg(range(exG, "d_auroc")[1])}), but all models overpredicted risk, mainly of death (component model calibration intercepts ${f(eMG.int_min, 1)} to ${f(eMG.int_max, 1)}), and no definition met the criterion.`));
@@ -294,14 +294,12 @@ ch.push(H1("Declaration of generative AI and AI-assisted technologies in the man
 ch.push(P("During the preparation of this work the authors used Claude (Anthropic), through the Claude Code agent, to write and run analysis code under the authors' instructions, to search and format references, to draft and edit the manuscript text, and to generate an automated critical review of an earlier draft. All data remained on local computers; only aggregate results were processed by the tool. After using this tool, the authors checked the code, the results and every reference, reviewed and edited the content as needed, and take full responsibility for the content of the published article.", { align: AlignmentType.LEFT }));
 
 // ---- references ----
-ch.push(new Paragraph({ children: [new PageBreak()] }));
-ch.push(H1("References"));
+ch.push(H1("References", true));
 // JCE (Elsevier) reference style has no PMIDs; they stay in refs/pubmed_refs.json for checking
 for (const k of order) ch.push(new Paragraph({ numbering: { reference: "refs", level: 0 }, children: runs(REFS[k], { size: 20 }), spacing: { after: 80 } }));
 
 // ---- tables ----
-ch.push(new Paragraph({ children: [new PageBreak()] }));
-ch.push(P("**Table 1.** Patient characteristics at the landmark (24 hours after AKI onset) and outcomes", { align: AlignmentType.LEFT }));
+ch.push(P("**Table 1.** Patient characteristics at the landmark (24 hours after AKI onset) and outcomes", { align: AlignmentType.LEFT, para: { pageBreakBefore: true } }));
 const t1rows = N.table1.slice(1).map((r) => [r.Characteristic, r["MIMIC-IV primary"], r["MIMIC-IV harmonised"], r.INSPIRE, r.p, r.SMD]);
 ch.push(table([`Characteristic`, `MIMIC-IV primary (n=${n0(nPrim)})`, `MIMIC-IV harmonised (n=${n0(nHar)})`, `INSPIRE (n=${n0(nIns)})`, "p (harmonised vs INSPIRE)", "SMD"],
   t1rows, [3500, 1450, 1450, 1400, 900, 700], 15));
@@ -335,8 +333,7 @@ ch.push(table(["Approach", "ΔAUROC vs dedicated, median (range)", "Intercept wi
 ch.push(tnote(`Test years 2017–2022 (n=${n0(nTest)}). Criterion: AUROC no more than 0.02 below the dedicated model and calibration intercept within ±0.2 (applied to all ${N.mv.n} definitions as an extension of the protocol). The pooled model and the recalibrated D1 model were added during revision (post hoc); both used the development years only. Dedicated models do not all meet the calibration part of the criterion themselves. AUROC, area under the receiver operating characteristic curve.`));
 
 // ---- figures ----
-ch.push(new Paragraph({ children: [new PageBreak()] }));
-ch.push(H1("Figures"));
+ch.push(H1("Figures", true));
 const FIGS = [
   ["multiverse.png", `**Figure 1.** MAKE event rate for all ${N.mv.n} definitions in the MIMIC-IV primary cohort (n=${n0(nPrim)} patients). Upper panel: event rate of each definition, ordered from lowest to highest; blue, missing creatinine counted as no event (n=108 definitions); orange, patients without follow-up creatinine excluded (complete case, n=108); named definitions D1–D7 are labelled. Lower panel: the design choices that make up each definition. KRT, kidney replacement therapy; MAKE, major adverse kidney events.`],
   ["cross_eval.png", `**Figure 2.** Transfer of dedicated models between MAKE definitions, MIMIC-IV test years (n=${n0(nTest)}). Each cell shows the AUROC of the model trained on the row definition when evaluated on the column definition; the diagonal is each definition's own model; all cells share one colour scale. (A) Logistic regression; (B) gradient boosting. C1, death within 30 days; C2, new KRT within 30 days. AUROC, area under the receiver operating characteristic curve.`],
