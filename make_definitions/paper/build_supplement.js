@@ -262,7 +262,7 @@ const SECTIONS = [
 // The code itself is in the public repository; the supplement lists which script produces which result.
 ch.push(new Paragraph({ children: [new PageBreak()] }));
 ch.push(H1("Code availability"));
-ch.push(P("The complete analysis code is available at https://github.com/awbene/make-component-prediction (archived on Zenodo, doi:10.5281/zenodo.25836191). The scripts, in run order, and the results they produce:"));
+ch.push(P("The complete analysis code is available at https://github.com/awbene/make-component-prediction (archived on Zenodo, doi:10.5281/zenodo.25836190). The scripts, in run order, and the results they produce:"));
 for (const [title, file, desc] of SECTIONS) ch.push(P(`${title}: ${file.replace("../t0_mi_aki_recovery/", "t0_mi_aki_recovery/")}. ${desc}`));
 
 const doc = new Document({

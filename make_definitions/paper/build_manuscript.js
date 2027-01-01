@@ -277,7 +277,7 @@ ch.push(H1("Declarations"));
 ch.push(P("**Funding:** [to be completed]", { align: AlignmentType.LEFT }));
 ch.push(P("**Competing interests:** [to be completed]", { align: AlignmentType.LEFT }));
 ch.push(P("**Ethics approval:** MIMIC-IV and INSPIRE were approved by the institutional review boards of the contributing institutions, which waived informed consent for the de-identified data. The authors completed credentialed access and signed the data use agreements. [Local statement to be completed]", { align: AlignmentType.LEFT }));
-ch.push(P("**Data availability:** MIMIC-IV and INSPIRE are available to credentialed users on PhysioNet. The dated protocol is provided in the supplement; the complete analysis code, including cohort construction, is available at https://github.com/awbene/make-component-prediction (archived on Zenodo, doi:10.5281/zenodo.25836191). Fitted models cannot be shared under the data use agreements.", { align: AlignmentType.LEFT }));
+ch.push(P("**Data availability:** MIMIC-IV and INSPIRE are available to credentialed users on PhysioNet. The dated protocol is provided in the supplement; the complete analysis code, including cohort construction, is available at https://github.com/awbene/make-component-prediction (archived on Zenodo, doi:10.5281/zenodo.25836190). Fitted models cannot be shared under the data use agreements.", { align: AlignmentType.LEFT }));
 ch.push(P("**Patient and public involvement:** None.", { align: AlignmentType.LEFT }));
 ch.push(P("**Use of AI tools:** [to be completed by the authors]", { align: AlignmentType.LEFT }));
 ch.push(P("**Author contributions:** [to be completed]", { align: AlignmentType.LEFT }));
