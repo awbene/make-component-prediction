@@ -72,7 +72,7 @@ def fig1():
     plt.close()
 
 
-def scatter_pair(axA, axB, s, title_sfx, shade_note=True):
+def scatter_pair(axA, axB, s, title_sfx, shade_note=True, legend_size=11):
     for j, l in enumerate(("LR", "GBM")):
         a = s[(s.learner == l) & (s.kind == "assembled")].set_index("combo")
         d = s[(s.learner == l) & (s.kind == "dedicated")].set_index("combo").loc[a.index]
@@ -84,7 +84,7 @@ def scatter_pair(axA, axB, s, title_sfx, shade_note=True):
     axA.set_xlabel("AUROC, separate model for each definition")
     axA.set_ylabel("AUROC, component model")
     axA.set_title(f"A  Discrimination{title_sfx}")
-    axA.legend(frameon=False, fontsize=11, loc="upper left")
+    axA.legend(frameon=False, fontsize=legend_size, loc="upper left")
     axB.axhspan(-0.2, 0.2, color="grey", alpha=0.15, lw=0)
     axB.axhline(0, color="grey", lw=0.8)
     axB.axvline(0, color="grey", lw=0.8)
@@ -142,20 +142,28 @@ def fig4():
     s = s[(s.fit == "external") & s.subset.isna()]
     EP = pickle.load(open(ROOT / "data" / "ext_preds.pkl", "rb"))
     Y = pickle.load(open(ROOT / "data" / "ext_labels.pkl", "rb"))["inspire"]["Y"]
-    fig, ax = plt.subplots(1, 3, figsize=(23, 7))
-    scatter_pair(ax[0], ax[1], s, ", INSPIRE")
-    for j, l in enumerate(("LR", "GBM")):
-        x = s[(s.learner == l) & (s.kind == "assembled")].set_index("combo")
-        y = s[(s.learner == l) & (s.kind == "dedicated")].set_index("combo").loc[x.index]
-        d = x.auroc - y.auroc
-        ax[0].text(0.98, 0.04 + 0.06 * j, f"{LEARN[l]}: {int((d < -0.02).sum())}/216 below margin"
-                   + (f" (min {d.min():+.3f})" if (d < -0.02).any() else ""),
-                   transform=ax[0].transAxes, color=PAL[j], fontsize=11, ha="right")
-    cal_panel(ax[2], Y, EP[("external", "GBM")]["assembled"], "C  Smoothed calibration, INSPIRE (gradient boosting)")
-    sns.despine()
-    plt.tight_layout()
-    plt.savefig(FIG / "external.png", dpi=300, bbox_inches="tight")
-    plt.close()
+    # 10 in wide (page width ~6.5 in): A and B on top, C centred below
+    with plt.rc_context({"font.size": 14}):
+        fig = plt.figure(figsize=(12, 12))
+        gs = fig.add_gridspec(2, 4, hspace=0.38, wspace=0.9)
+        axA, axB, axC = fig.add_subplot(gs[0, 0:2]), fig.add_subplot(gs[0, 2:4]), fig.add_subplot(gs[1, 1:3])
+        scatter_pair(axA, axB, s, "", legend_size=11)
+        axB.set_title("B  Calibration-in-the-large")
+        axA.set_xlabel("AUROC, separate models")
+        axB.set_xlabel("Intercept, separate models")
+        axB.set_ylabel("Intercept, component model")
+        # below-margin counts go into the legend labels; legend in the empty lower right corner
+        h, lab = axA.get_legend_handles_labels()
+        for j, l in enumerate(("LR", "GBM")):
+            x = s[(s.learner == l) & (s.kind == "assembled")].set_index("combo")
+            y = s[(s.learner == l) & (s.kind == "dedicated")].set_index("combo").loc[x.index]
+            lab[j] = f"{LEARN[l]} (n=216;\n{int(((x.auroc - y.auroc) < -0.02).sum())} below margin)"
+        axA.legend(h, lab, frameon=False, fontsize=11, loc="lower right")
+        cal_panel(axC, Y, EP[("external", "GBM")]["assembled"], "C  Smoothed calibration (gradient boosting)")
+        axC.set_ylabel("Observed MAKE proportion")
+        sns.despine(fig=fig)
+        plt.savefig(FIG / "external.png", dpi=300, bbox_inches="tight")
+        plt.close()
 
 
 def fig_cal_internal():
@@ -174,33 +182,40 @@ def fig_cal_internal():
 
 def fig5():
     mv = pd.read_csv(ROOT / "results" / "comprecal_multiverse.csv")
-    kinds = [("assembled, none", "Component model\nno update"),
-             ("assembled, death-only (3)", "Component model\ndeath risk updated\n(3 parameters)"),
-             ("assembled, per-component (33)", "Component model\neach component updated\n(33 parameters)"),
-             ("dedicated, none", "Separate models\nno update"),
-             ("dedicated, per-definition intercept (216)", "Separate models\neach updated\n(216 parameters)")]
-    fig, axes = plt.subplots(1, 2, figsize=(18, 6.8))
-    for ax, l in zip(axes, ("LR", "GBM")):
-        s = mv[mv.learner == l]
-        for i, (k, _) in enumerate(kinds):
-            v = s[s.kind == k].cal_intercept.to_numpy()
-            vp = ax.violinplot(v, positions=[i], widths=0.8, showextrema=False)
-            for b in vp["bodies"]:
-                b.set_facecolor(PAL[i]); b.set_alpha(0.35)
-            ax.scatter(i + np.random.default_rng(i).uniform(-0.15, 0.15, len(v)), v, s=8, alpha=0.5, color=PAL[i])
-            ax.hlines(np.median(v), i - 0.3, i + 0.3, color="black", lw=2)
-            ax.text(i, ax.get_ylim()[0] if False else np.max(v) + 0.08, f"{100 * np.mean(np.abs(v) <= 0.2):.0f}%\nwithin ±0.2",
-                    ha="center", fontsize=10)
-        ax.axhspan(-0.2, 0.2, color="grey", alpha=0.15, lw=0)
-        ax.axhline(0, color="grey", lw=0.8)
-        ax.set_xticks(range(len(kinds)))
-        ax.set_xticklabels([f"{t}\n(n=216)" for _, t in kinds], fontsize=11)
-        ax.set_ylabel("Calibration intercept in evaluation half\n(median over 200 random splits)")
-        ax.set_title(f"{'A' if l == 'LR' else 'B'}  {LEARN[l]}, INSPIRE")
-        sns.despine(ax=ax)
-    plt.tight_layout()
-    plt.savefig(FIG / "component_recalibration.png", dpi=300, bbox_inches="tight")
-    plt.close()
+    kinds = [("assembled, none", "Component\nmodel,\nno update"),
+             ("assembled, death-only (3)", "Component\nmodel, death\nupdated (3)"),
+             ("assembled, per-component (33)", "Component\nmodel, all\nupdated (33)"),
+             ("dedicated, none", "Separate\nmodels,\nno update"),
+             ("dedicated, per-definition intercept (216)", "Separate\nmodels, each\nupdated (216)")]
+    # 10 in wide, panels stacked; percentages in a fixed row above the data
+    with plt.rc_context({"font.size": 14}):
+        fig, axes = plt.subplots(2, 1, figsize=(10, 10.5), sharex=True)
+        ymin = mv.cal_intercept.min() - 0.15
+        ymax = mv.cal_intercept.max() + 0.2
+        for ax, l in zip(axes, ("LR", "GBM")):
+            s = mv[mv.learner == l]
+            for i, (k, _) in enumerate(kinds):
+                v = s[s.kind == k].cal_intercept.to_numpy()
+                vp = ax.violinplot(v, positions=[i], widths=0.8, showextrema=False)
+                for b in vp["bodies"]:
+                    b.set_facecolor(PAL[i]); b.set_alpha(0.35)
+                ax.scatter(i + np.random.default_rng(i).uniform(-0.15, 0.15, len(v)), v, s=8, alpha=0.5, color=PAL[i])
+                ax.hlines(np.median(v), i - 0.3, i + 0.3, color="black", lw=2)
+                ax.text(i, ymax + 0.05, f"{100 * np.mean(np.abs(v) <= 0.2):.0f}%", ha="center", va="bottom", fontsize=13)
+            ax.text(-0.55, ymax + 0.42, "Definitions within ±0.2:", ha="left", va="bottom", fontsize=12)
+            ax.set_yticks(np.arange(-2, 0.51, 0.5))
+            ax.axhspan(-0.2, 0.2, color="grey", alpha=0.15, lw=0)
+            ax.axhline(0, color="grey", lw=0.8)
+            ax.set_ylim(ymin, ymax + 0.75)
+            ax.set_xlim(-0.6, len(kinds) - 0.4)
+            ax.set_ylabel("Calibration intercept")
+            ax.set_title(f"{'A' if l == 'LR' else 'B'}  {LEARN[l]}", loc="left")
+            sns.despine(ax=ax)
+        axes[1].set_xticks(range(len(kinds)))
+        axes[1].set_xticklabels([f"{t}\n(n=216)" for _, t in kinds], fontsize=12)
+        plt.tight_layout()
+        plt.savefig(FIG / "component_recalibration.png", dpi=300, bbox_inches="tight")
+        plt.close()
 
 
 if __name__ == "__main__":
