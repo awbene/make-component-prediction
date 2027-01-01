@@ -165,10 +165,15 @@ function image(file, widthIn = 6.5) {
 
 // ------------------------------------------------------------------ content ---------------------------------------
 const ch = [];
+const BL = () => new Paragraph({ children: [] });  // empty line
+for (let k = 0; k < 6; k++) ch.push(BL());  // user spacing (saved 17:24): title lower on the title page
 ch.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 240 }, children: [new TextRun({ text: TITLE, bold: true, size: 32, font: FONT })] }));
+ch.push(BL());  // user spacing: after title
 ch.push(P("Benedikt Marahrens^a,b^, Oliver Ritter^a,b^, Daniel Patschan^a,b^", { align: AlignmentType.LEFT }));
+ch.push(BL());  // user spacing: after authors
 ch.push(P("^a^University Hospital Brandenburg an der Havel, Internal Medicine 1, Hochstr. 29, 14770 Brandenburg an der Havel, Germany", { align: AlignmentType.LEFT }));
 ch.push(P("^b^Brandenburg Medical School Theodor Fontane, Hochstr. 29, 14770 Brandenburg an der Havel, Germany", { align: AlignmentType.LEFT }));
+ch.push(BL());  // user spacing: before corresponding author
 ch.push(P("**Corresponding author:** Dr. med. Benedikt Marahrens, M. Sc., University Hospital Brandenburg an der Havel, Internal Medicine 1, Hochstr. 29, 14770 Brandenburg, Germany. Telephone: 0049 3381 41 1521; Fax: 0049 3381 41 1509; E-mail: b.marahrens@uk-brandenburg.de", { align: AlignmentType.LEFT }));
 
 // ---- revision helpers ----
@@ -199,6 +204,7 @@ const MEM = N.membership;
 const d1CI = get(N.comprecal_named, { learner: "GBM", definition: DEFS[0], kind: K.comp });
 
 // ---- abstract ----
+ch.push(BL());  // user spacing: before running title
 ch.push(P(`**Running title:** One prediction model for many composite endpoint definitions`, { align: AlignmentType.LEFT }));
 ch.push(new Paragraph({ children: [new PageBreak()] }));  // title page stands alone
 ch.push(H1("Abstract"));
