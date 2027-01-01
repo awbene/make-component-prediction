@@ -21,7 +21,7 @@ SRC = HERE / "checklists" / "TRIPODAI_template.docx"
 import os
 JCE = os.environ.get("VARIANT") == "jce"
 TAG = "_jce" if JCE else ""
-MS = HERE / f"make_component_prediction{TAG}.docx"
+MS = HERE / ("make_component_prediction_jce_manuscript.docx" if JCE else "make_component_prediction.docx")
 OUT1 = HERE / "checklists" / f"TRIPODAI_checklist{TAG}.docx"
 OUT2 = HERE / "checklists" / f"TRIPODAI_abstracts_checklist{TAG}.docx"
 

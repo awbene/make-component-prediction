@@ -1,4 +1,4 @@
-// Journal of Clinical Epidemiology version. Build the manuscript (make_component_prediction_jce.docx) from numbers.json, pubmed_refs.json and the figure PNGs.
+// Journal of Clinical Epidemiology version. Build the manuscript (make_component_prediction_jce_manuscript.docx) from numbers.json, pubmed_refs.json and the figure PNGs.
 // Run: python collect_numbers.py && NODE_PATH=./node_modules node build_manuscript.js
 const fs = require("fs");
 const path = require("path");
@@ -356,6 +356,6 @@ const doc = new Document({
   }],
 });
 Packer.toBuffer(doc).then((buf) => {
-  fs.writeFileSync(path.join(HERE, "make_component_prediction_jce.docx"), buf);
-  console.log(`written make_component_prediction_jce.docx; abstract ~${WORDS.abstract} words; main text ~${WORDS.main} words; ${order.length} references`);
+  fs.writeFileSync(path.join(HERE, "make_component_prediction_jce_manuscript.docx"), buf);
+  console.log(`written make_component_prediction_jce_manuscript.docx; abstract ~${WORDS.abstract} words; main text ~${WORDS.main} words; ${order.length} references`);
 });
