@@ -195,6 +195,7 @@ const MEM = N.membership;
 const d1CI = get(N.comprecal_named, { learner: "GBM", definition: DEFS[0], kind: K.comp });
 
 // ---- abstract ----
+ch.push(new Paragraph({ children: [new PageBreak()] }));  // title page stands alone
 ch.push(H1("Abstract"));
 const d1G = CN("GBM", DEFS[0]);
 ch.push(abs("Background", "Major adverse kidney events (MAKE) are a common endpoint after acute kidney injury (AKI), but definitions vary widely. We asked whether prediction models depend on the definition, and whether models of MAKE's components can serve any definition."));
